@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static currency_filters %}
+
+{% block title %}Home - Wanderlust AI Smart Travel Advisor{% endblock %}
+{% block extra_head %}
+<link rel="preload" href="{% static 'images/travel-background.png.png' %}" as="image">
+<style>
+.hero-section {
+    background: url('{% static "images/travel-background.png.png" %}') center center / cover no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+</style>
+{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <span class="badge bg-teal-accent text-white px-3 py-2 rounded-pill mb-3 text-uppercase font-weight-bold" style="background: var(--teal-accent); letter-spacing: 1px;">
+            <i class="bi bi-cpu me-1"></i> Ontology-Powered Travel Advisor
+        </span>
+        <h1 class="hero-title">Explore the World with Intelligent Day-by-Day Itineraries</h1>
+        <p class="hero-subtitle">Plan custom domestic or international holidays, discover 100+ worldwide destinations, calculate per-person group budgets, and generate semantic trip schedules in seconds.</p>
+
+        <!-- Search Card -->
+        <div class="glass-search-card text-start">
+            <form action="{% url 'destinations:city_list' %}" method="GET" class="row g-3 align-items-center">
+                <div class="col-md-5">
+                    <label class="form-label text-white small mb-1"><i class="bi bi-geo-alt me-1"></i> Where do you want to go?</label>
+                    <input type="text" name="q" class="form-control form-control-lg" placeholder="City, Country, or Attraction (e.g. Tokyo, Paris, Goa)">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-white small mb-1"><i class="bi bi-wallet2 me-1"></i> Budget Filter</label>
+                    <select name="budget" class="form-select form-select-lg">
+                        <option value="">Any Budget</option>
+                        <option value="low">Budget-Friendly (&lt; $60/day)</option>
+                        <option value="medium">Moderate ($60 - $120/day)</option>
+                        <option value="high">Luxury (&gt; $120/day)</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mt-md-4">
+                    <button type="submit" class="btn btn-coral btn-lg w-100 py-3">
+                        <i class="bi bi-search me-1"></i> Explore Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Continents Quick Bar -->
+<section class="py-5 bg-white shadow-sm">
+    <div class="container">
+        <div class="section-header mb-4">
+            <p class="section-subtitle">Worldwide Destinations</p>
+            <h2 class="section-title">Explore Destinations by Continent</h2>
+        </div>
+        <div class="row g-3 justify-content-center">
+            {% for continent in continents %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'destinations:country_list' %}?continent={{ continent.id }}" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm rounded-4 text-center p-3 h-100 hover-lift transition-all" style="background: var(--sky-light);">
+                            <i class="bi bi-globe-americas text-ocean-blue display-6 mb-2" style="color: var(--ocean-blue);"></i>
+                            <h6 class="fw-bold text-dark mb-0">{{ continent.name }}</h6>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Popular Countries & Cities Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <p class="section-subtitle">Curated Places</p>
+                <h2 class="section-title mb-0">Popular International & Domestic Destinations</h2>
+            </div>
+            <a href="{% url 'destinations:city_list' %}" class="btn btn-outline-primary rounded-pill">
+                View All Cities <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for city in popular_cities %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="travel-card">
+                        <div class="travel-card-img-wrapper">
+                            <img src="{{ city.image_url }}" alt="{{ city.name }}" class="travel-card-img">
+                            <span class="badge-overlay">{{ city.country.flag_icon }} {{ city.country.name }}</span>
+                            <span class="badge-rating"><i class="bi bi-star-fill text-warning me-1"></i> Top Pick</span>
+                        </div>
+                        <div class="travel-card-body">
+                            <h5 class="travel-card-title">{{ city.name }}</h5>
+                            <p class="travel-card-text">{{ city.description|truncatewords:14 }}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                                <div>
+                                    <span class="text-muted small d-block">Avg Daily Budget</span>
+                                    <span class="fw-bold text-teal" style="color: var(--teal-accent);">{{ city.avg_daily_budget|inr }} / day</span>
+                                </div>
+                                <a href="{% url 'destinations:city_detail' city.id %}" class="btn btn-sm btn-coral">Explore</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Trip Generator Banner -->
+<section class="py-5 text-white" style="background: var(--gradient-primary); border-radius: var(--radius-lg); margin: 2rem 0;">
+    <div class="container py-4 text-center">
+        <i class="bi bi-magic text-warning display-4 mb-3 d-block"></i>
+        <h2 class="display-5 fw-bold text-white mb-3">Ready to Create Your Custom Trip Itinerary?</h2>
+        <p class="lead mb-4 mx-auto" style="max-width: 700px;">Tell our AI smart advisor where you want to go, your travel duration, pace, and interests. Get a complete day-by-day plan with meal breaks and budget breakdown.</p>
+        <a href="{% url 'itinerary:plan_trip' %}" class="btn btn-coral btn-lg px-5 py-3 rounded-pill">
+            <i class="bi bi-play-circle-fill me-2"></i> Launch Trip Planner Form
+        </a>
+    </div>
+</section>
+
+<!-- Featured Attractions -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-subtitle">Must-Visit Landmarks</p>
+            <h2 class="section-title">Top Rated Tourist Attractions</h2>
+        </div>
+
+        <div class="row g-4">
+            {% for attr in top_attractions %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="travel-card">
+                        <div class="travel-card-img-wrapper">
+                            <img src="{{ attr.image_url }}" alt="{{ attr.name }}" class="travel-card-img">
+                            <span class="badge-overlay">{{ attr.city.name }}, {{ attr.city.country.name }}</span>
+                            <span class="badge-rating"><i class="bi bi-star-fill text-warning me-1"></i> {{ attr.rating }}</span>
+                        </div>
+                        <div class="travel-card-body">
+                            <h5 class="travel-card-title">{{ attr.name }}</h5>
+                            <p class="travel-card-text">{{ attr.description|truncatewords:16 }}</p>
+                            <div class="mb-3">
+                                {% for interest in attr.suitable_interests|slice:":3" %}
+                                    <span class="tag-badge"><i class="bi bi-tag-fill me-1"></i> {{ interest }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                                <div>
+                                    <span class="text-muted small d-block">Entry Fee</span>
+                                    <span class="fw-bold text-dark">{% if attr.entry_fee == 0 %}FREE{% else %}${{ attr.entry_fee }}{% endif %}</span>
+                                </div>
+                                <a href="{% url 'destinations:attraction_detail' attr.id %}" class="btn btn-sm btn-outline-primary rounded-pill">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

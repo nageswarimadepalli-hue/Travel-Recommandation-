@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard & Ontology Status - Wanderlust AI{% endblock %}
+
+{% block content %}
+<div class="bg-primary text-white py-5 mb-5" style="background: var(--gradient-primary) !important;">
+    <div class="container py-3">
+        <h1 class="display-4 fw-bold text-white mb-2">Admin Dashboard & Ontology Engine</h1>
+        <p class="lead text-white-50">Manage destination database records, trigger database seeding, and inspect RDF SPARQL triples.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <!-- Stat Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4 col-lg-2">
+            <div class="card border-0 shadow-sm p-3 rounded-4 text-center bg-white h-100">
+                <i class="bi bi-globe display-6 text-ocean-blue mb-2" style="color: var(--ocean-blue);"></i>
+                <h3 class="fw-bold mb-0">{{ country_count }}</h3>
+                <span class="text-muted small">Countries</span>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card border-0 shadow-sm p-3 rounded-4 text-center bg-white h-100">
+                <i class="bi bi-buildings display-6 text-teal mb-2" style="color: var(--teal-accent);"></i>
+                <h3 class="fw-bold mb-0">{{ city_count }}</h3>
+                <span class="text-muted small">Cities</span>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card border-0 shadow-sm p-3 rounded-4 text-center bg-white h-100">
+                <i class="bi bi-pin-map display-6 text-coral mb-2" style="color: var(--coral-orange);"></i>
+                <h3 class="fw-bold mb-0">{{ attraction_count }}</h3>
+                <span class="text-muted small">Attractions</span>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <div class="card border-0 shadow-sm p-3 rounded-4 text-center bg-white h-100">
+                <i class="bi bi-journal-bookmark display-6 text-primary mb-2"></i>
+                <h3 class="fw-bold mb-0">{{ trip_count }}</h3>
+                <span class="text-muted small">Saved Trips</span>
+            </div>
+        </div>
+        <div class="col-md-4 col-lg-4">
+            <div class="card border-0 shadow-sm p-3 rounded-4 text-center bg-white h-100">
+                <i class="bi bi-cpu display-6 text-success mb-2"></i>
+                <h3 class="fw-bold mb-0">{{ triple_count }}</h3>
+                <span class="text-muted small">RDF Graph Triples (RDFLib / SPARQL)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Controls -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-5">
+        <h4 class="fw-bold mb-3">System Actions & Data Management</h4>
+        <div class="d-flex flex-wrap gap-3">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="seed_data">
+                <button type="submit" class="btn btn-coral btn-lg">
+                    <i class="bi bi-database-add me-2"></i> Seed / Refresh Destination Data
+                </button>
+            </form>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="sync_ontology">
+                <button type="submit" class="btn btn-teal btn-lg">
+                    <i class="bi bi-arrow-repeat me-2"></i> Re-Sync RDF Ontology Graph
+                </button>
+            </form>
+
+            <a href="/admin/" target="_blank" class="btn btn-outline-dark btn-lg">
+                <i class="bi bi-gear-fill me-2"></i> Open Django Admin Panel
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Generated Trips -->
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h4 class="fw-bold mb-3">Recent User Itineraries</h4>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Trip Title</th>
+                        <th>User</th>
+                        <th>Days</th>
+                        <th>Travelers</th>
+                        <th>Est Cost</th>
+                        <th>Created</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trip in recent_trips %}
+                        <tr>
+                            <td class="fw-bold">{{ trip.title }}</td>
+                            <td>{% if trip.user %}{{ trip.user.username }}{% else %}<span class="text-muted">Guest Session</span>{% endif %}</td>
+                            <td>{{ trip.total_days }}</td>
+                            <td>{{ trip.num_travelers }}</td>
+                            <td class="fw-bold text-coral">${{ trip.estimated_cost }}</td>
+                            <td class="small text-muted">{{ trip.created_at|date:"M d, Y" }}</td>
+                            <td>
+                                <a href="{% url 'itinerary:itinerary_detail' trip.id %}" class="btn btn-sm btn-outline-primary">View Schedule</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="7" class="text-center text-muted">No trips generated yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

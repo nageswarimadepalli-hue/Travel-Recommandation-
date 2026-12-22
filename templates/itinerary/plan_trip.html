@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Plan My Trip - Wanderlust AI Trip Generator{% endblock %}
+
+{% block content %}
+<div class="bg-primary text-white py-5 mb-5" style="background: var(--gradient-primary) !important;">
+    <div class="container text-center py-3">
+        <span class="badge bg-coral fs-6 px-3 py-2 rounded-pill mb-2"><i class="bi bi-magic me-1"></i> Smart Itinerary Engine</span>
+        <h1 class="display-4 fw-bold text-white mb-2">Build Your Custom Travel Itinerary</h1>
+        <p class="lead text-white-50">Specify your preferences, budget, pace, and interests. Our AI generates an optimized day-wise schedule.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="planner-card">
+                <form method="POST" action="{% url 'itinerary:plan_trip' %}">
+                    {% csrf_token %}
+
+                    <h4 class="fw-bold mb-4 border-bottom pb-2 text-navy" style="color: var(--primary-navy);">
+                        <i class="bi bi-geo-alt-fill text-teal me-2" style="color: var(--teal-accent);"></i> 1. Route & Destination Selection
+                    </h4>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Starting Country</label>
+                            <input type="text" name="origin_country" class="form-control" value="India" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Starting City</label>
+                            <input type="text" name="origin_city" class="form-control" value="Visakhapatnam" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Destination Country</label>
+                            <select id="dest_country" name="dest_country" class="form-select">
+                                <option value="">-- Choose Country --</option>
+                                {% for country in countries %}
+                                    <option value="{{ country.id }}">{{ country.flag_icon }} {{ country.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Destination Cities (Hold Ctrl / Cmd to select multiple)</label>
+                            <select id="dest_cities" name="dest_cities" class="form-select" multiple style="height: 120px;" required>
+                                {% for city in cities %}
+                                    <option value="{{ city.id }}">{{ city.name }} ({{ city.country.name }})</option>
+                                {% endfor %}
+                            </select>
+                            <small class="text-muted">You can select multiple cities for multi-city holidays!</small>
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold mb-4 border-bottom pb-2 text-navy" style="color: var(--primary-navy);">
+                        <i class="bi bi-clock-history text-teal me-2" style="color: var(--teal-accent);"></i> 2. Trip Duration & Group Size
+                    </h4>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Start Date (Optional)</label>
+                            <input type="date" name="start_date" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Number of Travel Days</label>
+                            <input type="number" name="total_days" class="form-control" value="3" min="1" max="30" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Number of Travellers</label>
+                            <input type="number" name="num_travelers" class="form-control" value="2" min="1" max="50" required>
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold mb-4 border-bottom pb-2 text-navy" style="color: var(--primary-navy);">
+                        <i class="bi bi-sliders text-teal me-2" style="color: var(--teal-accent);"></i> 3. Travel Style & Preferences
+                    </h4>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Travel Type</label>
+                            <select name="travel_type" class="form-select">
+                                <option value="Balanced">Balanced / Sightseeing</option>
+                                <option value="Solo">Solo Traveler</option>
+                                <option value="Family">Family Holiday</option>
+                                <option value="Friends">Friends / Group</option>
+                                <option value="Adventure">Adventure & Outdoors</option>
+                                <option value="Cultural">Heritage & Cultural</option>
+                                <option value="Relaxation">Leisure & Relaxation</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Travel Pace</label>
+                            <select name="travel_pace" class="form-select">
+                                <option value="Balanced">Balanced (3-4 places/day)</option>
+                                <option value="Relaxed">Relaxed (1-2 places/day)</option>
+                                <option value="Busy">Busy & Packed (5+ places/day)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Accommodation Category</label>
+                            <select name="accommodation_category" class="form-select">
+                                <option value="3-Star Hotel">3-Star Hotel</option>
+                                <option value="Hostel">Hostel / Budget Stay</option>
+                                <option value="4-Star/Resort">4-Star / Resort</option>
+                                <option value="5-Star Luxury">5-Star Luxury Hotel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Intercity Transport Preference</label>
+                            <select name="transport_preference" class="form-select">
+                                <option value="Flight">Flight</option>
+                                <option value="Train">High-Speed Train / Express</option>
+                                <option value="Bus">Tourist Bus / Coach</option>
+                                <option value="Private Car">Private Taxi / Rental Car</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Food Preference</label>
+                            <select name="food_preference" class="form-select">
+                                <option value="Local Specialities">Local Specialities</option>
+                                <option value="Vegetarian">Vegetarian Only</option>
+                                <option value="Vegan">Vegan</option>
+                                <option value="Halal">Halal Certified</option>
+                                <option value="Anything">Anything / Global</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label d-block">Select Travel Interests (Ontology Matching)</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for interest in interests_options %}
+                                <div class="form-check form-check-inline bg-light p-2 px-3 rounded-pill border">
+                                    <input class="form-check-input" type="checkbox" name="interests" value="{{ interest }}" id="int_{{ forloop.counter }}" checked>
+                                    <label class="form-check-label cursor-pointer" for="int_{{ forloop.counter }}">{{ interest }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold mb-4 border-bottom pb-2 text-navy" style="color: var(--primary-navy);">
+                        <i class="bi bi-wallet2 text-teal me-2" style="color: var(--teal-accent);"></i> 4. Target Budget
+                    </h4>
+
+                    <div class="row g-3 mb-4 align-items-center">
+                        <div class="col-md-8">
+                            <label class="form-label">Total Group Budget Target: <strong>$<span id="budget_display">1,000</span></strong></label>
+                            <input type="range" id="total_budget" name="total_budget" class="form-range" min="300" max="10000" step="100" value="1000">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Currency</label>
+                            <select name="currency" class="form-select">
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="INR">INR (₹)</option>
+                                <option value="GBP">GBP (£)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-3">
+                        <button type="submit" class="btn btn-coral btn-lg px-5 py-3 rounded-pill shadow-lg">
+                            <i class="bi bi-stars me-2"></i> Generate Day-by-Day Itinerary
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

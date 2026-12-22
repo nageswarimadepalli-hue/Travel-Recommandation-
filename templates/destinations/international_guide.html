@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ country.name }} International Travel & Visa Guide{% endblock %}
+
+{% block content %}
+<div class="bg-primary text-white py-5 mb-5" style="background: var(--gradient-primary) !important;">
+    <div class="container text-center py-3">
+        <span class="badge bg-coral fs-6 px-3 py-2 rounded-pill mb-2">{{ country.flag_icon }} {{ country.continent.name }}</span>
+        <h1 class="display-4 fw-bold text-white mb-2">{{ country.name }} Travel & Visa Guide</h1>
+        <p class="lead text-white-50">Essential passport requirements, visa links, timezone, currency, and pre-departure checklist.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <!-- Country Switcher -->
+    <div class="card border-0 shadow-sm p-4 rounded-4 mb-5">
+        <form method="GET" class="row align-items-center">
+            <div class="col-md-3">
+                <label class="form-label fw-bold mb-0">Select Destination Country:</label>
+            </div>
+            <div class="col-md-7">
+                <select name="country_id" class="form-select form-select-lg" onchange="window.location.href='/destinations/guide/' + this.value + '/'">
+                    {% for c in all_countries %}
+                        <option value="{{ c.id }}" {% if c.id == country.id %}selected{% endif %}>{{ c.flag_icon }} {{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Information -->
+        <div class="col-lg-8">
+            <!-- Travel Advisory Card -->
+            <div class="alert alert-info border-0 shadow-sm rounded-4 p-4 mb-4" role="alert">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-shield-check display-6 text-info me-3"></i>
+                    <div>
+                        <h5 class="fw-bold mb-1">Official Entry & Travel Advisory</h5>
+                        <p class="mb-0">{{ country.travel_advisory }} Always verify official entry rules prior to booking.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Country Facts -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm p-4 rounded-4 h-100">
+                        <i class="bi bi-passport text-teal display-5 mb-2" style="color: var(--teal-accent);"></i>
+                        <h5 class="fw-bold mb-1">Visa Portal</h5>
+                        <p class="text-muted small mb-3">Apply online via official government channels.</p>
+                        {% if country.visa_info_url %}
+                            <a href="{{ country.visa_info_url }}" target="_blank" class="btn btn-sm btn-coral mt-auto">
+                                <i class="bi bi-box-arrow-up-right me-1"></i> Official Visa Portal
+                            </a>
+                        {% else %}
+                            <span class="badge bg-secondary">Check Embassy Website</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm p-4 rounded-4 h-100">
+                        <i class="bi bi-cash-coin text-ocean-blue display-5 mb-2" style="color: var(--ocean-blue);"></i>
+                        <h5 class="fw-bold mb-1">Currency & Payments</h5>
+                        <p class="text-muted small mb-1">Official Currency: <strong>{{ country.currency }} ({{ country.currency_symbol }})</strong></p>
+                        <p class="text-muted small mb-0">Major credit cards are accepted in hotels and restaurants.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Pre-Departure Checklist -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <h4 class="fw-bold mb-3"><i class="bi bi-check2-square me-2 text-teal" style="color: var(--teal-accent);"></i> Pre-Departure Travel Document Checklist</h4>
+                <div class="list-group list-group-flush">
+                    <label class="list-group-item d-flex gap-3 align-items-center cursor-pointer">
+                        <input class="form-check-input flex-shrink-0" type="checkbox" checked>
+                        <span>Valid Passport (Minimum 6 months validity from departure date)</span>
+                    </label>
+                    <label class="list-group-item d-flex gap-3 align-items-center cursor-pointer">
+                        <input class="form-check-input flex-shrink-0" type="checkbox" checked>
+                        <span>Approved eVisa / Entry Permit printout or digital copy</span>
+                    </label>
+                    <label class="list-group-item d-flex gap-3 align-items-center cursor-pointer">
+                        <input class="form-check-input flex-shrink-0" type="checkbox">
+                        <span>Round-trip flight booking confirmation tickets</span>
+                    </label>
+                    <label class="list-group-item d-flex gap-3 align-items-center cursor-pointer">
+                        <input class="form-check-input flex-shrink-0" type="checkbox">
+                        <span>Hotel / Accommodation confirmation vouchers</span>
+                    </label>
+                    <label class="list-group-item d-flex gap-3 align-items-center cursor-pointer">
+                        <input class="form-check-input flex-shrink-0" type="checkbox">
+                        <span>International Travel & Medical Insurance Policy</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+                <h5 class="fw-bold mb-3">Country Specs</h5>
+                <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
+                    <li class="d-flex justify-content-between">
+                        <span class="text-muted"><i class="bi bi-clock me-2"></i> Timezone</span>
+                        <span class="fw-bold">{{ country.timezone }}</span>
+                    </li>
+                    <li class="d-flex justify-content-between">
+                        <span class="text-muted"><i class="bi bi-translate me-2"></i> Official Language</span>
+                        <span class="fw-bold">{{ country.language }}</span>
+                    </li>
+                    <li class="d-flex justify-content-between">
+                        <span class="text-muted"><i class="bi bi-buildings me-2"></i> Cities Listed</span>
+                        <span class="fw-bold">{{ country.cities.count }} Cities</span>
+                    </li>
+                </ul>
+
+                <a href="{% url 'itinerary:plan_trip' %}" class="btn btn-coral btn-lg w-100 py-3">
+                    <i class="bi bi-play-circle me-2"></i> Plan Trip to {{ country.name }}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

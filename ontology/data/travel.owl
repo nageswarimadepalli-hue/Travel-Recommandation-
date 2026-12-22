@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/ontologies/2026/travel#"
+     xml:base="http://www.semanticweb.org/ontologies/2026/travel"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    
+    <owl:Ontology rdf:about="http://www.semanticweb.org/ontologies/2026/travel">
+        <rdfs:comment>Smart Travel Advisor Ontology for Destination and Attraction Recommendation</rdfs:comment>
+    </owl:Ontology>
+
+    <!-- Classes -->
+    <owl:Class rdf:about="#TravelEntity"/>
+    <owl:Class rdf:about="#Destination">
+        <rdfs:subClassOf rdf:resource="#TravelEntity"/>
+    </owl:Class>
+    <owl:Class rdf:about="#Country">
+        <rdfs:subClassOf rdf:resource="#Destination"/>
+    </owl:Class>
+    <owl:Class rdf:about="#City">
+        <rdfs:subClassOf rdf:resource="#Destination"/>
+    </owl:Class>
+    <owl:Class rdf:about="#TouristAttraction">
+        <rdfs:subClassOf rdf:resource="#TravelEntity"/>
+    </owl:Class>
+    <owl:Class rdf:about="#AttractionCategory">
+        <rdfs:subClassOf rdf:resource="#TravelEntity"/>
+    </owl:Class>
+    <owl:Class rdf:about="#TravelInterest">
+        <rdfs:subClassOf rdf:resource="#TravelEntity"/>
+    </owl:Class>
+    <owl:Class rdf:about="#TravelStyle">
+        <rdfs:subClassOf rdf:resource="#TravelEntity"/>
+    </owl:Class>
+    <owl:Class rdf:about="#Season">
+        <rdfs:subClassOf rdf:resource="#TravelEntity"/>
+    </owl:Class>
+    <owl:Class rdf:about="#BudgetLevel">
+        <rdfs:subClassOf rdf:resource="#TravelEntity"/>
+    </owl:Class>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="#locatedIn"/>
+    <owl:ObjectProperty rdf:about="#hasCategory"/>
+    <owl:ObjectProperty rdf:about="#suitableForInterest"/>
+    <owl:ObjectProperty rdf:about="#suitableForStyle"/>
+    <owl:ObjectProperty rdf:about="#bestVisitedIn"/>
+    <owl:ObjectProperty rdf:about="#hasBudgetLevel"/>
+    <owl:ObjectProperty rdf:about="#hasNearbyAttraction"/>
+
+    <!-- Data Properties -->
+    <owl:DatatypeProperty rdf:about="#hasName"/>
+    <owl:DatatypeProperty rdf:about="#hasDuration"/>
+    <owl:DatatypeProperty rdf:about="#hasEntryFee"/>
+    <owl:DatatypeProperty rdf:about="#hasRating"/>
+
+</rdf:RDF>

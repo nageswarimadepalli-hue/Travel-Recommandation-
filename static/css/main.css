@@ -1,0 +1,444 @@
+/* ==========================================================================
+   Travel Advisor Design System - Core CSS Tokens & UI Architecture
+   ========================================================================== */
+
+:root {
+    /* Color Palette */
+    --primary-navy: #0f172a;
+    --primary-blue: #1e3a8a;
+    --ocean-blue: #0369a1;
+    --teal-accent: #0d9488;
+    --turquoise: #14b8a6;
+    --cyan-light: #06b6d4;
+    --coral-orange: #f97316;
+    --coral-pink: #ff6b6b;
+    --sky-bg: #f8fafc;
+    --sky-light: #f0f9ff;
+    --card-bg: #ffffff;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(3, 105, 161, 0.75) 100%);
+    --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%);
+    --gradient-accent: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+    --gradient-coral: linear-gradient(135deg, #f97316 0%, #ff6b6b 100%);
+    --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, #ffffff 100%);
+
+    /* Shadows & Radii */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 50px;
+    --shadow-subtle: 0 4px 15px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-hover: 0 20px 40px rgba(15, 23, 42, 0.15);
+    --shadow-glow: 0 10px 25px rgba(249, 115, 22, 0.3);
+
+    /* Fonts */
+    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--sky-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--primary-navy);
+}
+
+/* Navbar */
+.navbar-custom {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.85rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand i {
+    color: var(--turquoise);
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.2s ease;
+    border-radius: var(--radius-pill);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-coral {
+    background: var(--gradient-coral);
+    color: #ffffff !important;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 0.65rem 1.6rem;
+    box-shadow: var(--shadow-glow);
+    transition: all 0.3s ease;
+}
+
+.btn-coral:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(249, 115, 22, 0.45);
+    color: #ffffff;
+}
+
+.btn-teal {
+    background: var(--gradient-accent);
+    color: #ffffff !important;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 0.65rem 1.6rem;
+    transition: all 0.3s ease;
+}
+
+.btn-teal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(13, 148, 136, 0.35);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    background: url('/static/images/travel-background.png') center/cover no-repeat;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom-left-radius: var(--radius-lg);
+    border-bottom-right-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+
+
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.15) 0%,
+        rgba(3, 105, 161, 0.08) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    max-width: 850px;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+
+/* Glass Search Card */
+.glass-search-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Cards & Grid */
+.travel-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.travel-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--turquoise);
+}
+
+.travel-card-img-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: #e2e8f0;
+}
+
+.travel-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.travel-card:hover .travel-card-img {
+    transform: scale(1.08);
+}
+
+.badge-overlay {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-rating {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: #ffffff;
+    color: var(--primary-navy);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-subtle);
+}
+
+.travel-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.travel-card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-navy);
+}
+
+.travel-card-text {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+}
+
+/* Feature Badges */
+.tag-badge {
+    background: var(--sky-light);
+    color: var(--ocean-blue);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Section Titles */
+.section-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.section-subtitle {
+    color: var(--teal-accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-size: 2.3rem;
+    color: var(--primary-navy);
+}
+
+/* Step Wizard Form */
+.planner-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hover);
+    padding: 2.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--primary-navy);
+    margin-bottom: 0.5rem;
+}
+
+.form-control, .form-select {
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border-color);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--turquoise);
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+}
+
+/* Timeline & Schedule */
+.timeline-container {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 3px;
+    background: linear-gradient(180deg, var(--turquoise) 0%, var(--ocean-blue) 100%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -2rem;
+    top: 0.3rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--turquoise);
+    border: 4px solid #ffffff;
+    box-shadow: var(--shadow-subtle);
+}
+
+/* Footer */
+footer {
+    background: var(--primary-navy);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4rem 0 2rem 0;
+    margin-top: 5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* Footer text colors */
+footer {
+    color: #e2e8f0;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+footer h6 {
+    color: #ffffff !important;
+}
+
+footer p {
+    color: #cbd5e1 !important;
+}
+
+footer a {
+    color: #cbd5e1 !important;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #2dd4bf !important;
+}
+
+footer .text-muted {
+    color: #cbd5e1 !important;
+}
+
+
+
+/* Image Fallback Container */
+.img-fallback-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .planner-card {
+        padding: 1.5rem;
+    }
+}
+
+
+
+
+
+/* Footer: make all text white */
+footer,
+footer * {
+    color: #ffffff !important;
+}
+
+footer a:hover {
+    color: #ffffff !important;
+}
+
+footer,
+footer * {
+    color: #ffffff !important;
+}

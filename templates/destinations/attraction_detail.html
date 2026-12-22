@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ attraction.name }} - {{ attraction.city.name }} Tourist Attraction{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'destinations:city_list' %}">Cities</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'destinations:city_detail' attraction.city.id %}">{{ attraction.city.name }}</a></li>
+            <li class="breadcrumb-item active">{{ attraction.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-7">
+            <div class="rounded-4 overflow-hidden shadow-sm mb-4" style="max-height: 450px;">
+                <img src="{{ attraction.image_url }}" alt="{{ attraction.name }}" class="w-100 h-100 object-fit-cover" style="min-height: 350px;">
+            </div>
+            <h1 class="fw-bold display-5 mb-3">{{ attraction.name }}</h1>
+            <p class="lead text-secondary mb-4">{{ attraction.description }}</p>
+
+            <h4 class="fw-bold mb-3">Target Visitor Profile & Suitable Interests</h4>
+            <div class="mb-4">
+                {% for interest in attraction.suitable_interests %}
+                    <span class="badge bg-teal-accent fs-6 me-2 mb-2 p-2 px-3 rounded-pill" style="background: var(--teal-accent);"><i class="bi bi-tag-fill me-1"></i> {{ interest }}</span>
+                {% endfor %}
+            </div>
+
+            <h4 class="fw-bold mb-3">Suitable Travel Styles</h4>
+            <div class="mb-4">
+                {% for style in attraction.travel_styles %}
+                    <span class="badge bg-light text-dark border fs-6 me-2 mb-2 p-2 px-3 rounded-pill"><i class="bi bi-person-check me-1"></i> {{ style }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+                <h4 class="fw-bold mb-4">Attraction Specifications</h4>
+
+                <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                    <i class="bi bi-star-fill text-warning fs-3 me-3"></i>
+                    <div>
+                        <span class="text-muted small d-block">Rating</span>
+                        <span class="fw-bold fs-5">{{ attraction.rating }} / 5.0</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                    <i class="bi bi-ticket-perforated text-teal fs-3 me-3" style="color: var(--teal-accent);"></i>
+                    <div>
+                        <span class="text-muted small d-block">Entry Fee</span>
+                        <span class="fw-bold fs-5">{% if attraction.entry_fee == 0 %}FREE Entry{% else %}${{ attraction.entry_fee }} {{ attraction.currency }}{% endif %}</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                    <i class="bi bi-clock-history text-ocean-blue fs-3 me-3" style="color: var(--ocean-blue);"></i>
+                    <div>
+                        <span class="text-muted small d-block">Est. Visiting Duration</span>
+                        <span class="fw-bold fs-5">{{ attraction.estimated_duration_hours }} Hours</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-3 pb-3 border-bottom">
+                    <i class="bi bi-door-open text-coral fs-3 me-3" style="color: var(--coral-orange);"></i>
+                    <div>
+                        <span class="text-muted small d-block">Opening Hours</span>
+                        <span class="fw-bold fs-6">{{ attraction.opening_hours }}</span>
+                    </div>
+                </div>
+
+                <a href="{% url 'itinerary:plan_trip' %}?city={{ attraction.city.id }}" class="btn btn-coral btn-lg w-100 py-3 mt-3">
+                    <i class="bi bi-plus-circle me-2"></i> Add to Trip Plan
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Attractions -->
+    {% if related_attractions %}
+        <div class="border-top pt-5">
+            <h3 class="fw-bold mb-4">More Things to Do in {{ attraction.city.name }}</h3>
+            <div class="row g-4">
+                {% for r in related_attractions %}
+                    <div class="col-md-6 col-lg-3">
+                        <div class="travel-card">
+                            <div class="travel-card-img-wrapper">
+                                <img src="{{ r.image_url }}" alt="{{ r.name }}" class="travel-card-img">
+                            </div>
+                            <div class="travel-card-body">
+                                <h6 class="travel-card-title fw-bold">{{ r.name }}</h6>
+                                <a href="{% url 'destinations:attraction_detail' r.id %}" class="btn btn-sm btn-outline-primary mt-2 w-100">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

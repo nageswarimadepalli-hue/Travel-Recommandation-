@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load currency_filters %}
+
+
+{% block title %}Compare Destinations - Wanderlust AI{% endblock %}
+
+{% block content %}
+<div class="bg-primary text-white py-5 mb-5" style="background: var(--gradient-primary) !important;">
+    <div class="container text-center py-3">
+        <h1 class="display-4 fw-bold text-white mb-2">Side-by-Side Destination Comparison</h1>
+        <p class="lead text-white-50">Compare daily budgets, best seasons, top attractions, and travel features.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <!-- Selection Form -->
+    <div class="card border-0 shadow-sm p-4 rounded-4 mb-5">
+        <form method="GET" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label fw-bold">Select Destination 1</label>
+                <select name="city1" class="form-select form-select-lg">
+                    <option value="">-- Choose First City --</option>
+                    {% for c in all_cities %}
+                        <option value="{{ c.id }}" {% if city1 and city1.id == c.id %}selected{% endif %}>{{ c.name }} ({{ c.country.name }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-bold">Select Destination 2</label>
+                <select name="city2" class="form-select form-select-lg">
+                    <option value="">-- Choose Second City --</option>
+                    {% for c in all_cities %}
+                        <option value="{{ c.id }}" {% if city2 and city2.id == c.id %}selected{% endif %}>{{ c.name }} ({{ c.country.name }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-coral btn-lg w-100 py-3">Compare</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Comparison Table -->
+    {% if city1 or city2 %}
+        <div class="table-responsive card border-0 shadow-sm rounded-4 overflow-hidden">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="bg-navy text-white" style="background: var(--primary-navy); color: white;">
+                    <tr>
+                        <th style="width: 25%;">Feature</th>
+                        <th style="width: 37.5%;" class="text-center fs-5">{% if city1 %}{{ city1.name }}, {{ city1.country.name }}{% else %}City 1{% endif %}</th>
+                        <th style="width: 37.5%;" class="text-center fs-5">{% if city2 %}{{ city2.name }}, {{ city2.country.name }}{% else %}City 2{% endif %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-bold">Cover Photo</td>
+                        <td class="text-center">{% if city1 %}<img src="{{ city1.image_url }}" alt="{{ city1.name }}" class="rounded-3" style="max-height: 140px; width: 100%; object-fit: cover;">{% endif %}</td>
+                        <td class="text-center">{% if city2 %}<img src="{{ city2.image_url }}" alt="{{ city2.name }}" class="rounded-3" style="max-height: 140px; width: 100%; object-fit: cover;">{% endif %}</td>
+                    </tr>
+                    
+
+<tr>
+    <td class="fw-bold">
+        <i class="bi bi-wallet2 text-teal me-2"></i>
+        Est Daily Budget
+    </td>
+
+    <td class="text-center fs-5 fw-bold text-teal">
+        {% if city1 %}
+            {{ city1.avg_daily_budget|usd_to_inr_display }}
+        {% endif %}
+    </td>
+
+    <td class="text-center fs-5 fw-bold text-teal">
+        {% if city2 %}
+            {{ city2.avg_daily_budget|usd_to_inr_display }}
+        {% endif %}
+    </td>
+</tr>
+
+
+                    <tr>
+                        <td class="fw-bold"><i class="bi bi-calendar-event me-2"></i> Best Time to Visit</td>
+                        <td class="text-center">{% if city1 %}{{ city1.best_time_to_visit }}{% endif %}</td>
+                        <td class="text-center">{% if city2 %}{{ city2.best_time_to_visit }}{% endif %}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold"><i class="bi bi-cash-stack me-2"></i> Currency</td>
+                        <td class="text-center">{% if city1 %}{{ city1.country.currency }} ({{ city1.country.currency_symbol }}){% endif %}</td>
+                        <td class="text-center">{% if city2 %}{{ city2.country.currency }} ({{ city2.country.currency_symbol }}){% endif %}</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold"><i class="bi bi-geo-alt me-2"></i> Top Attractions Count</td>
+                        <td class="text-center fw-bold">{% if city1 %}{{ city1.attractions.count }} Places{% endif %}</td>
+                        <td class="text-center fw-bold">{% if city2 %}{{ city2.attractions.count }} Places{% endif %}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-arrow-left-right display-1 text-muted"></i>
+            <h4 class="mt-3 text-muted">Select two cities above to generate a side-by-side comparison table.</h4>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

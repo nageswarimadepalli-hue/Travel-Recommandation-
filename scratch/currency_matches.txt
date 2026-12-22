@@ -1,0 +1,56 @@
+.\destinations\models.py:23: currency = models.CharField(max_length=50, default="USD")
+.\destinations\models.py:24: currency_symbol = models.CharField(max_length=10, default="$")
+.\destinations\models.py:64: avg_daily_budget = models.DecimalField(max_digits=10, decimal_places=2, default=75.00, help_text="In USD")
+.\destinations\models.py:98: ('Budget', 'Budget ($1 - $20)'),
+.\destinations\models.py:99: ('Moderate', 'Moderate ($20 - $60)'),
+.\destinations\models.py:100: ('Luxury', 'Luxury ($60+)'),
+.\destinations\models.py:114: currency = models.CharField(max_length=10, default="USD")
+.\destinations\management\commands\seed_destinations.py:52: ("Singapore", "Asia", "SGP", "🇸🇬", "SGD", "S$", "English / Malay", "SGT (UTC+8)", "https://www.ica.gov.sg", "Futuristic garden city, iconic skyline, and cultural food hubs", "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000", True),
+.\destinations\management\commands\seed_destinations.py:58: ("United States", "North America", "USA", "🇺🇸", "USD", "$", "English", "EST / PST", "https://travel.state.gov", "Iconic cities from New York to California, and vast national parks", "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1000", True),
+.\destinations\management\commands\seed_destinations.py:59: ("Australia", "Oceania", "AUS", "🇦🇺", "AUD", "A$", "English", "AEST (UTC+10)", "https://immi.homeaffairs.gov.au", "Sydney Opera House, Great Barrier Reef, and unique wildlife", "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?q=80&w=1000", True),
+.\destinations\migrations\0001_initial.py:49: ('currency', models.CharField(default='USD', max_length=50)),
+.\destinations\migrations\0001_initial.py:50: ('currency_symbol', models.CharField(default='$', max_length=10)),
+.\destinations\migrations\0001_initial.py:89: ('avg_daily_budget', models.DecimalField(decimal_places=2, default=75.0, help_text='In USD', max_digits=10)),
+.\destinations\migrations\0001_initial.py:113: ('currency', models.CharField(default='USD', max_length=10)),
+.\destinations\migrations\0001_initial.py:119: ('budget_category', models.CharField(choices=[('Free', 'Free / No Entrance Fee'), ('Budget', 'Budget ($1 - $20)'), ('Moderate', 'Moderate ($20 - $60)'), ('Luxury', 'Luxury ($60+)')], default='Budget', max_length=20)),
+.\itinerary\budget_planner.py:93: savings_tips.append("Switch accommodation to a 3-Star Hotel to save ~$400-$800.")
+.\itinerary\itinerary_generator.py:14: total_budget=1000.00, currency="USD"):
+.\itinerary\models.py:45: currency = models.CharField(max_length=10, default='USD')
+.\itinerary\views.py:32: currency = request.POST.get('currency', 'USD')
+.\itinerary\migrations\0001_initial.py:73: ('currency', models.CharField(default='USD', max_length=10)),
+.\static\js\main.js:27: fetch(`/destinations/api/cities/?country_id=${countryId}`)
+.\templates\home.html:28: <option value="low">Budget-Friendly (&lt; $60/day)</option>
+.\templates\home.html:29: <option value="medium">Moderate ($60 - $120/day)</option>
+.\templates\home.html:30: <option value="high">Luxury (&gt; $120/day)</option>
+.\templates\home.html:93: <span class="fw-bold text-teal" style="color: var(--teal-accent);">${{ city.avg_daily_budget }} / day</span>
+.\templates\home.html:145: <span class="fw-bold text-dark">{% if attr.entry_fee == 0 %}FREE{% else %}${{ attr.entry_fee }}{% endif %}</span>
+.\templates\admin_panel\dashboard.html:103: <td class="fw-bold text-coral">${{ trip.estimated_cost }}</td>
+.\templates\destinations\attraction_detail.html:56: <span class="fw-bold fs-5">{% if attraction.entry_fee == 0 %}FREE Entry{% else %}${{ attraction.entry_fee }} {{ attraction.currency }}{% endif %}</span>
+.\templates\destinations\cities.html:35: <option value="low" {% if selected_budget == 'low' %}selected{% endif %}>Low (&lt;$60)</option>
+.\templates\destinations\cities.html:36: <option value="medium" {% if selected_budget == 'medium' %}selected{% endif %}>Medium ($60-$120)</option>
+.\templates\destinations\cities.html:37: <option value="high" {% if selected_budget == 'high' %}selected{% endif %}>High (&gt;$120)</option>
+.\templates\destinations\cities.html:62: <span class="fw-bold text-teal">${{ city.avg_daily_budget }}</span>
+.\templates\destinations\city_detail.html:53: <span class="badge bg-light text-muted border"><i class="bi bi-ticket-perforated me-1"></i> Fee: {% if attr.entry_fee == 0 %}Free{% else %}${{ attr.entry_fee }}{% endif %}</span>
+.\templates\destinations\city_detail.html:77: <span class="fw-bold fs-5 text-dark">${{ city.avg_daily_budget }} / day</span>
+.\templates\destinations\compare.html:61: <td class="text-center fs-5 fw-bold text-teal">{% if city1 %}${{ city1.avg_daily_budget }}{% endif %}</td>
+.\templates\destinations\compare.html:62: <td class="text-center fs-5 fw-bold text-teal">{% if city2 %}${{ city2.avg_daily_budget }}{% endif %}</td>
+.\templates\itinerary\budget_detail.html:28: <h2 class="fw-bold text-navy mb-0" style="color: var(--primary-navy);">${{ budget_info.grand_total }}</h2>
+.\templates\itinerary\budget_detail.html:35: <h2 class="fw-bold text-teal mb-0" style="color: var(--teal-accent);">${{ budget_info.per_person_total }}</h2>
+.\templates\itinerary\budget_detail.html:42: <h2 class="fw-bold text-ocean-blue mb-0" style="color: var(--ocean-blue);">${{ budget_info.per_person_per_day }}</h2>
+.\templates\itinerary\budget_detail.html:51: <span class="badge bg-success-subtle text-success mt-2">${{ budget_info.budget_diff }} Remaining</span>
+.\templates\itinerary\budget_detail.html:54: <span class="badge bg-danger-subtle text-danger mt-2">${{ budget_info.budget_diff }} Over Target</span>
+.\templates\itinerary\budget_detail.html:72: <span class="text-muted small">Per Person: ${{ item.per_person }}</span>
+.\templates\itinerary\budget_detail.html:77: <span class="fw-bold fs-5 text-dark">${{ item.total }}</span>
+.\templates\itinerary\itinerary_detail.html:41: <span class="fw-bold text-teal fs-5" style="color: var(--teal-accent);">${{ day.daily_budget_estimate }} / day</span>
+.\templates\itinerary\itinerary_detail.html:72: <span class="badge bg-light text-dark border"><i class="bi bi-ticket me-1"></i> Fee: ${% if item.estimated_entry_cost == 0 %}0 (Free){% else %}{{ item.estimated_entry_cost }}{% endif %}</span>
+.\templates\itinerary\itinerary_detail.html:99: <span class="fw-bold fs-4 text-coral" style="color: var(--coral-orange);">${{ trip.estimated_cost }} {{ trip.currency }}</span>
+.\templates\itinerary\itinerary_detail.html:103: <span class="fw-bold fs-5 text-dark">${{ trip.cost_per_person }}</span>
+.\templates\itinerary\itinerary_detail.html:107: <span class="fw-bold text-dark">${{ trip.total_budget }}</span>
+.\templates\itinerary\itinerary_detail.html:128: fetch(`/item/${itemId}/delete/`, {
+.\templates\itinerary\itinerary_detail.html:138: const card = document.getElementById(`item-card-${itemId}`);
+.\templates\itinerary\plan_trip.html:152: <label class="form-label">Total Group Budget Target: <strong>$<span id="budget_display">1,000</span></strong></label>
+.\templates\itinerary\plan_trip.html:158: <option value="USD">USD ($)</option>
+.\templates\itinerary\saved_trips.html:34: <span class="fw-bold text-coral">${{ trip.estimated_cost }}</span>
+.\travel_project\settings.py:23: SECRET_KEY = 'django-insecure-)!&c5!21t95$6n36!f87l@a=_4=^fyt^b9(g2j8&^q!3ay08i2'
+.\users\models.py:11: preferred_currency = models.CharField(max_length=10, default="USD")
+.\users\migrations\0001_initial.py:23: ('preferred_currency', models.CharField(default='USD', max_length=10)),
